@@ -2,6 +2,11 @@
 
 A native virtual pet emulator with color LCD artwork, background pet care and nearby Bluetooth battles. Three variants retain their own roster; V1/V2 use adapted V3 game logic, while V3 retains its original roster. Phone cases are orange, blue and yellow respectively. Watch layouts retain the round design.
 
+## NOTICE 
+I do not own all phones and all watches. Your mileage may vary. I have a Galaxy Watch7 that I have the app working on as well as a OnePlus 8T and RedMagic phones the apps work on. I do not know how long I will manage this source for more devices but you are free to fork and work on your own device if it is not working. iPhones and Apple watches are currently not support and I don't know if I will make them supported. 
+
+
+
 ## Build on Windows
 1. Obtain your own original firmware dumps. Follow [Firmware/README.md](Firmware/README.md) and place the three correctly named files in Firmware. No ROMs are provided.
 2. Double-click **Build.bat**. Select Version 1, 2 or 3, then Android Phone, WearOS/Android Watch, or Both.
