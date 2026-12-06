@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' version '9.0.0' }
+android {
+ namespace 'com.dmc.classic'
+ compileSdk 36
+ packaging { resources { excludes += 'DebugProbesKt.bin' } }
+ defaultConfig { applicationId 'com.dmc.watch.classic'; minSdk 30; targetSdk 34; versionCode 32; versionName '1.1.10-cross-battle' }
+ flavorDimensions += 'device'
+ productFlavors {
+  watch {
+   dimension 'device'
+   manifestPlaceholders = [watchRequired: 'true', petLabel: 'Digimon Classic']
+  }
+  phone {
+   dimension 'device'
+   applicationIdSuffix '.blepeer'
+   versionCode 35
+   versionName '1.1.13-keyhole-reset'
+   manifestPlaceholders = [watchRequired: 'false', petLabel: 'Digimon BLE Peer']
+  }
+ }
+}
+dependencies { implementation('com.google.code.gson:gson:2.11.0') { transitive = false } }
+
+
+
+
+dependencies { implementation 'androidx.wear.watchface:watchface-complications-data-source:1.2.1' }
+
+
+

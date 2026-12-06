@@ -1,0 +1,3 @@
+# Firmware patches
+
+V1.json, V2.json and V3.json reconstruct the final known firmware using three original stock dumps. Each contains source/output SHA-256 checks, output length and ordered operations: copy [source version, byte offset, byte count] or hex (literal changed bytes). The builder applies the transformations in memory without external patch utilities. The patches include all cumulative firmware changes, including translated menus, roster relinking, sleep/hatch adjustments where applicable and the extended native battle wait. Bluetooth transport and phone overlays are implemented in the Android source, not in ROM patches. Do not apply these to already-patched firmware.

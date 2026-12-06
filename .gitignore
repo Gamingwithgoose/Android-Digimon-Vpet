@@ -1,0 +1,24 @@
+# Private firmware and built binaries (never publish)
+*.bin
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.log
+*.class
+*.zip
+*.tar
+*.bak
+**/.gradle/
+**/.kotlin/
+**/build/
+**/local.properties
+/Tools/
+/Work/
+/Release/Phone APK/*
+!/Release/Phone APK/.gitkeep
+/Release/Watch APK/*
+!/Release/Watch APK/.gitkeep
+/Firmware/*
+!/Firmware/README.md
