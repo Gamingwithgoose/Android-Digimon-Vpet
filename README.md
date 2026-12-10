@@ -16,6 +16,9 @@ I do not own all phones and all watches. Your mileage may vary. I have a Galaxy 
 
 No Python, Android Studio or system-wide Gradle install is required. Advanced users can set JAVA_HOME, ANDROID_HOME, GRADLE_USER_HOME and VPET_GRADLE to existing installations. Build.ps1 supports -Version 1..3, -Target 1..3, -FirmwareDir, -VerifyOnly and -Offline (requires dependencies already available).
 
+### Dependency download troubleshooting
+The builder retries downloads, falls back from PowerShell to curl, and uses alternate official JDK and Gradle endpoints. Existing JDK 17 and complete Android SDK installations are detected automatically. In restricted networks, download official ZIPs manually into Tools: `jdk17.zip` (Microsoft or Eclipse Adoptium JDK 17 x64), `android-commandline-tools.zip` (Google Windows command-line tools), `gradle-9.1.0-bin.zip` (Gradle), and `platform-tools.zip` (Google Windows platform tools for Install.bat). The archives are checked for expected contents before use. Google SDK packages and Gradle/Maven dependencies still require network access on a fresh setup; alternatively install SDK platform 36, build-tools 36.0.0 and platform-tools using Android Studio, and populate the Gradle cache on a connected machine. `-Offline` prevents automatic ZIP downloads and SDK installation and passes offline mode to Gradle. Do not disable certificate validation or firewall protections.
+
 ## Install
 Run **Install.bat**. The console gives steps to enable Developer options and Wireless debugging. Pair the target with its displayed pairing IP/port and code if necessary, then connect to the separate debugging IP/port. The installer discovers authorized ADB devices and identifies watches versus phones. Select the device, select a compatible APK and type YES to confirm. It installs in place with adb install -r; it never uninstalls or clears saves.
 
@@ -48,3 +51,6 @@ The original upstream MIT license, including `Copyright (c) 2024 uzugu`, is pres
 Digimon names, graphics and firmware belong to their respective rights holders. Source availability is not a grant of rights to those assets. This is an unofficial fan project.
 
 Cross-version native simulation was previously tested across all nine ordered version pairs; physical cross-version battles and V2/V3 phone overlay testing remain unverified. Intermittent battle audio skipping is a known issue. The APKs use the Android debug build configuration.
+
+### V1-V3 watch audio compatibility
+Android 11 audio compatibility: guard API 31 playback threshold getter, use legacy buffer capacity, recover playback after ordinary audio exceptions. V3 v1.1.3 audible playback confirmed by the user on Fossil Gen 6 (Android 11). The identical audio fix is included in all three builder source templates (V1 v1.1.14, V2/V3 v1.1.3). Android 12+ retains the existing playback threshold. V1/V2 Fossil and post-fix Galaxy hardware testing are pending. Standalone watch faces and Bluetooth compatibility on Android 11 are separate issues.

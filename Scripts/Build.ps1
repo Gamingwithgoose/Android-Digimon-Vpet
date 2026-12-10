@@ -63,6 +63,7 @@ try{
   $apk=Get-ChildItem (Join-Path $work "build/outputs/apk/$flavor/debug") -Filter *.apk | Select-Object -First 1
   if(!$apk){throw "Missing $flavor APK"}
   $dest=Join-Path $Root "Release/$folder/Digimon-V$Version-$flavor.apk"
+  New-Item -ItemType Directory -Force (Split-Path $dest -Parent) | Out-Null
   Copy-Item $apk.FullName $dest -Force
   Write-Host "Built: $dest"
  }

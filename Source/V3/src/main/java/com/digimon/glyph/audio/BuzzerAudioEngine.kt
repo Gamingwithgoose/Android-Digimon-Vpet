@@ -48,6 +48,7 @@ class BuzzerAudioEngine {
         var lastUnderruns=0
         try {
             while(running){
+                try {
                 val block=queue.poll(if(track==null) 5000L else 100L,TimeUnit.MILLISECONDS)
                 if(block==null){
                     val elapsed=System.nanoTime()-lastWrite
@@ -64,7 +65,7 @@ class BuzzerAudioEngine {
                     val written=t.write(block,0,block.size,AudioTrack.WRITE_NON_BLOCKING)
                     if(written<0){t.release();track=null;primed=0;continue}
                     primed+=written
-                    if(primed>=t.startThresholdInFrames || written<block.size){t.play();playing=true;primed=0}
+                    if(primed>=(if(android.os.Build.VERSION.SDK_INT>=31) t.startThresholdInFrames else t.bufferSizeInFrames) || written<block.size){t.play();playing=true;primed=0}
                     if(written==block.size){lastWrite=System.nanoTime();continue}
                     var remaining=written
                     while(remaining<block.size && running){
@@ -84,6 +85,12 @@ class BuzzerAudioEngine {
                 lastWrite=System.nanoTime()
                 val underruns=t.underrunCount
                 if(underruns!=lastUnderruns){Log.w("ClassicAudio","Audio underruns="+underruns);lastUnderruns=underruns}
+                } catch(e: Exception) {
+                    if(e is InterruptedException) throw e
+                    Log.e("ClassicAudio","Recovering playback",e)
+                    runCatching{track?.release()};track=null;playing=false;primed=0;queue.clear()
+                    Thread.sleep(250)
+                }
             }
         }catch(_:InterruptedException){}catch(t:Throwable){Log.e("ClassicAudio","Playback failure",t)}
         finally{runCatching{track?.release()}}
