@@ -35,6 +35,16 @@ Phone: three physical case buttons, from top to bottom A/B/C; hold the keyhole f
 
 
 ## Attribution and limitations
-The emulator's upstream MIT notice is retained in each Source version. Digimon names, graphics and firmware belong to their respective rights holders. Source availability is not a grant of rights to those assets.
+### Upstream credits
+
+A special thank you to **[uzugu](https://github.com/uzugu)**, developer of **[V-pet-Glyph-Matrix](https://github.com/uzugu/V-pet-Glyph-Matrix)**, for the Android/Kotlin emulator foundation that made this project possible. This project is an independently maintained adaptation of that work, rather than a GitHub-created fork. It builds on the upstream E0C6200 CPU emulation, ROM and emulator-state handling, LCD/VRAM rendering infrastructure and Digimon data support. The upstream project's work on the original V-pet battle protocol is also gratefully acknowledged.
+
+Credit also goes to **[azya52](https://github.com/azya52)** and the contributors to **[BrickEmuPy](https://github.com/azya52/BrickEmuPy)**, whose emulator architecture is the basis of uzugu's Kotlin port.
+
+**Gamingwithgoose / Android-Digimon-Vpet** adapts this foundation for full-screen Android phone and Wear OS virtual pets, including the device shells and watch layouts, touch controls, background service integration, firmware modifications, nearby Bluetooth battle integration, and Windows build and installation scripts.
+
+The original upstream MIT license, including `Copyright (c) 2024 uzugu`, is preserved in [V1](Source/V1/LICENSE-upstream.txt), [V2](Source/V2/LICENSE-upstream.txt) and [V3](Source/V3/LICENSE-upstream.txt), and in [LICENSE-upstream.txt](LICENSE-upstream.txt) at the repository root.
+
+Digimon names, graphics and firmware belong to their respective rights holders. Source availability is not a grant of rights to those assets. This is an unofficial fan project.
 
 Cross-version native simulation was previously tested across all nine ordered version pairs; physical cross-version battles and V2/V3 phone overlay testing remain unverified. Intermittent battle audio skipping is a known issue. The APKs use the Android debug build configuration.
